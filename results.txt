@@ -1,0 +1,12 @@
+word 14 /16 0.0088 ms per inference
+trigram 16 /16 0.0566 ms per inference
+10 workflow checks passed
+109 leads · 34 reservations · 14 closed without booking
+
+Demand: Apple MacBook Air M3 × 15, ASUS Vivobook 16 × 14, Acer Aspire Lite × 14, Lenovo LOQ 15 × 14, Apple MacBook Air M2 × 13, HP Victus 15 × 13, ASUS TUF A15 × 13, Lenovo IdeaPad Slim 3 × 13
+
+Objections and flags: Price × 14, Undecided × 10
+
+Next action: Show a lower-cost alternative before checkout for 14 price-related losses.
+
+0 measured turns · no timing yet · ₹0 model API spend
