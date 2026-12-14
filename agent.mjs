@@ -29,7 +29,7 @@ export function classify(s,words=false){
  for(let [k,t] of Object.entries(examples)){
  let y=vector(t,words),a=Object.keys(x),b=Object.keys(y)
  let score=a.filter(i=>y[i]).length/Math.sqrt(a.length*b.length)
- if(score>best && score>(words?0:.095)){best=score;label=k}
+ if(score>best && score>(words?0:.16)){best=score;label=k}
  }
  return label
 }
@@ -51,9 +51,10 @@ export function reply(l,msg,fail=false,now=Date.now()){
  let nums=[...s.matchAll(/\b(\d+(?:\.\d+)?)\s*(k|lakh|lac)?\b/g)].map(m=>+m[1]*(m[2]=='k'?1000:m[2]?100000:1)).filter(n=>n>=10000)
  if(new Set(nums).size>1&&!/between|range| to /.test(s))return 'I see two budgets. Which is your maximum in rupees?'
  if(nums.length)l.budget=Math.max(...nums)
- let use=classify(s)
+ let use=classify(s,true)||(!l.use&&classify(s))
  if(use)l.use=use
  let match=products.filter(p=>s.includes(p[0].toLowerCase()))
+ if(l.product&&/^confirm booking[.!]?$/.test(s))match=products.filter(p=>p[0]===l.product)
  let compare=/compare|versus| vs |amazon|flipkart|competitor|other store/.test(s)
  if(!l.use&&!match.length&&!compare)return 'What will you use the laptop for most — gaming, coding, college, office work, travel or editing?'
  if(!l.budget&&!match.length)return 'What’s your maximum budget in rupees'+(l.use?' for '+l.use.toLowerCase():'')+'?'
